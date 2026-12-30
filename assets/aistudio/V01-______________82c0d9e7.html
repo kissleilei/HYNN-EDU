@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYNNEDU 培训平台 · 入口与代码入口管理总表（2026-12-29）</title>
+<style>
+  :root{--blue:#2563eb;--blue-50:#eff6ff;--blue-100:#dbeafe;--ink:#0f172a;--body:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--card:#fff;--code:#0f172a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--body);line-height:1.65;padding:28px 18px 60px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{display:flex;align-items:center;gap:14px;padding:6px 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .mark{width:44px;height:44px;border-radius:11px;background:var(--blue);display:grid;place-items:center;flex:none}
+  header h1{font-size:25px;color:var(--ink);letter-spacing:.01em}
+  header p{font-size:13px;color:var(--muted);margin-top:2px}
+  .badge{margin-left:auto;font-size:12px;color:var(--blue);background:var(--blue-50);border:1px solid #bfdbfe;border-radius:999px;padding:5px 13px;font-weight:600;white-space:nowrap}
+  section{margin-bottom:30px}
+  .sec-h{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .sec-h svg{width:18px;height:18px;stroke:var(--blue);stroke-width:1.8;fill:none;flex:none}
+  .sec-h h2{font-size:17px;color:var(--ink);font-weight:700}
+  .sec-h span{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .ico{width:36px;height:36px;border-radius:9px;background:var(--blue-50);display:grid;place-items:center;flex:none}
+  .ico svg{width:19px;height:19px;stroke:var(--blue);stroke-width:1.7;fill:none}
+  .card h3{font-size:15px;color:var(--ink)}
+  .port{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-50);border:1px solid #bfdbfe;border-radius:6px;padding:2px 7px;margin-left:auto}
+  .url{display:block;color:var(--blue);font-size:15px;font-weight:700;text-decoration:none;font-family:ui-monospace,Consolas,monospace;word-break:break-all;margin-bottom:10px}
+  .url:hover{text-decoration:underline}
+  .kv{font-size:13px;color:var(--body);margin:5px 0}
+  .kv b{color:var(--ink)}
+  .pill{display:inline-block;font-size:11px;color:#1d4ed8;background:var(--blue-50);border:1px solid #bfdbfe;border-radius:5px;padding:1px 7px;margin-top:6px}
+  .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--body);margin-top:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+  th{text-align:left;background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.04em;padding:11px 14px;border-bottom:1px solid var(--line)}
+  td{padding:11px 14px;border-bottom:1px solid #f1f5f9;vertical-align:top;color:var(--body)}
+  tr:last-child td{border-bottom:0}
+  td b{color:var(--ink)}
+  code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;color:#0f172a;word-break:break-all}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  pre{background:var(--code);color:#e2e8f0;border-radius:10px;padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.75;overflow-x:auto;margin-top:10px}
+  pre .c{color:#94a3b8}
+  .quote{background:var(--blue-50);border:1px solid #bfdbfe;border-radius:10px;padding:16px 18px;font-size:13.5px;color:#1e3a8a}
+  ul{margin:6px 0 0 18px}
+  li{margin:5px 0}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:760px){ body{padding:16px 12px 40px} .wrap{overflow-x:hidden} table{display:block;overflow-x:auto;white-space:nowrap} .card{padding:16px} header{flex-wrap:wrap} .badge{margin-left:0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+  <div><h1>HYNNEDU 培训平台 · 入口与代码入口管理总表</h1><p>恒翼能（翼声）· 部署于 10.10.3.7 · 核对日期 2026-12-29</p></div>
+  <div class="badge">三端统一 · 代码可接管</div>
+</header>
+
+<section>
+  <div class="sec-h"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><h2>平台入口</h2><span>用户视角只有这 3 个端口，考试中心已内置在三端内，无需跳转</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>学员前端（PC）</h3><span class="port">9800</span></div>
+      <a class="url" href="http://10.10.3.7:9800/" target="_blank">http://10.10.3.7:9800</a>
+      <div class="kv"><b>账号：</b><code>1003044</code> / <code>123456</code>（全员：工号 / 123456）</div>
+      <div class="kv"><b>课程：</b>在线课程、最近学习、学习进度</div>
+      <div class="kv"><b>考试中心：</b>顶部导航「考试中心」→ 站内 <code>/exam-center</code></div>
+      <span class="pill">考试任务 · 培训任务 · 知识库(学习素材/知识库/视频学习) · 我的证书</span>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>学员手机端（H5）</h3><span class="port">9801</span></div>
+      <a class="url" href="http://10.10.3.7:9801/" target="_blank">http://10.10.3.7:9801</a>
+      <div class="kv"><b>账号：</b><code>1003044</code> / <code>123456</code></div>
+      <div class="kv"><b>课程：</b>手机浏览器学习课程</div>
+      <div class="kv"><b>考试中心：</b>底部第 3 个 Tab「考试」→ 站内 <code>/exam</code></div>
+      <span class="pill">移动端适配 · 知识库二级栏 · 表格横滑</span>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg></div><h3>后台管理端</h3><span class="port">9900</span></div>
+      <a class="url" href="http://10.10.3.7:9900/" target="_blank">http://10.10.3.7:9900</a>
+      <div class="kv"><b>账号：</b><code>admin</code> / <code>123456</code></div>
+      <div class="kv"><b>基础：</b>部门/学员、线上课/章节课时、资源管理、系统配置</div>
+      <div class="kv"><b>考试中心：</b>左侧菜单「考试中心」→ 站内 <code>/exam-center</code></div>
+      <span class="pill">题库 · 试卷 · 考试任务 · 阅卷 · 证书 · 培训任务 · 统计 · 知识库 · 视频</span>
+    </div>
+  </div>
+  <div class="note"><b>辅助入口（不是系统端口）：</b>
+    <a href="http://10.10.3.7:8890/reports/playedu-entry.html" target="_blank">三端入口导航文档页</a> ｜
+    <a href="http://10.10.3.7:8890/#/verify" target="_blank">证书公共验真页</a>（示例验证码 <code>7A388EC21E</code>）｜
+    <a href="http://10.10.3.7:8890/reports/hynn-platforms-entry.html" target="_blank">恒翼能 · 三平台统一入口</a>（培训平台 / 增材制造官网 / 翼声企业文化平台）。
+    <br><b>8890</b> 仅作为 yn-ext 内部后端服务与静态文档托管端口，被三端 nginx 反代，界面与入口页中均不出现，日常使用无需记住它。
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><h2>代码入口管理</h2><span>两套代码 + 一份数据库，服务器与本地项目册双份留存</span></div>
+  <table>
+    <thead><tr><th style="width:16%">对象</th><th style="width:26%">服务器代码入口</th><th style="width:20%">版本状态</th><th>本地项目册 / 备份入口</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>PlayEdu 主站</b><br><span style="color:#64748b;font-size:12px">Java SpringBoot + React 三端</span></td>
+        <td><code>/home/hynn/playedu</code><br>分支 <code>hynn-main</code>（基线官方 v2.3 <code>1d4b22d</code>）</td>
+        <td><code>59bc931</code><br>工作区干净<br>HYNNEDU logo / 三端内嵌 / SSO / 本地存储回落</td>
+        <td><code>【平台】翼声培训平台交接包（2026-12-18）\</code><br>
+          <a href="http://10.10.3.7:8890/reports/playedu-handover-20261218.html" target="_blank">HANDOVER 接手说明（在线）</a>｜<code>playedu-hynn-main.bundle</code>（6.69MB，2026-12-29 刷新）｜<code>playedu-wingvoice-brand.patch</code>（490KB）｜<code>playedu-db-20261229.sql</code>（1.07MB，2026-12-29 刷新）
+        </td>
+      </tr>
+      <tr>
+        <td><b>yn-ext 扩展中心</b><br><span style="color:#64748b;font-size:12px">Node 22 / Express / mysql2 / ffmpeg</span></td>
+        <td><code>/home/hynn/yn-ext</code><br>核心 <code>server.js</code>、<code>public/app.js</code>、<code>public/index.html</code><br>数据 <code>/home/hynn/yn-ext-data/</code></td>
+        <td><code>25e152e</code><br>systemd <code>yn-ext.service</code> :8890 active<br>18 张 <code>ext_*</code> 表随启动自动建</td>
+        <td><code>【平台】培训平台扩展服务yn-ext（2026-12-18）\</code><br><code>server.js</code> / <code>public/</code> / <code>portal/</code> / <code>e2e-*.py</code> / <code>V02–V07 实施记录</code><br>在线：<a href="http://10.10.3.7:8890/reports/playedu-ext-embed-20261219.html" target="_blank">三端内嵌</a>｜<a href="http://10.10.3.7:8890/reports/playedu-ext-nav-v2-20261219.html" target="_blank">导航重设计</a>｜<a href="http://10.10.3.7:8890/reports/playedu-acceptance-20261219.html" target="_blank">验收报告+36截图</a>
+        </td>
+      </tr>
+      <tr>
+        <td><b>数据库</b><br><span style="color:#64748b;font-size:12px">MySQL 8 容器</span></td>
+        <td>容器 <code>playedu-mysql-1</code>，库 <code>playedu</code>，宿主机端口 <code>23307</code><br>口令在 <code>/home/hynn/playedu/.env</code> 的 <code>PLAYEDU_DB_PASS</code></td>
+        <td>39 学员 / 18 部门 / 1 演示课程 / 考试与证书演示数据</td>
+        <td>最新 dump：<code>【平台】翼声培训平台交接包（2026-12-18）\playedu-db-20261229.sql</code>（服务器 <code>~/playedu-handover/</code> 同份）</td>
+      </tr>
+      <tr>
+        <td><b>品牌资产</b></td>
+        <td>三端 <code>logo.png</code> / <code>favicon.ico</code>；<code>yn-ext/public/logo.png</code></td>
+        <td>HYNNEDU 蓝 <code>#2563eb</code> 圆角播放三角 + 斜体 H</td>
+        <td><code>【平台】翼声培训平台HYNNEDU品牌Logo（2026-12-19）\</code>（<code>logo-2x.png</code> / <code>logo.png</code> / <code>logo-icon.png</code> / <code>favicon.ico</code> / <code>preview.png</code>）</td>
+      </tr>
+      <tr>
+        <td><b>服务器访问</b></td>
+        <td><code>ssh hynn@10.10.3.7</code> / <code>Hyn#1214</code>（sudo 同密码）</td>
+        <td>Ubuntu · Docker Compose · systemd</td>
+        <td><code>~/playedu-handover/</code> 保存 bundle、patch、db dump、<code>env.production.txt</code>、<code>HANDOVER.md</code></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="sec-h"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><h2>改动定位与运维入口</h2><span>要改哪个功能，直接去对应文件，不用全站翻</span></div>
+  <table>
+    <thead><tr><th style="width:30%">需求 / 现象</th><th>改哪里</th></tr></thead>
+    <tbody>
+      <tr><td>三端外壳菜单、路由、页脚、标题、登录入口</td><td><code>~/playedu/playedu-{admin,pc,h5}/src/</code>（菜单在 <code>compenents/left-menu</code> / <code>compenents/header</code> / <code>components/bar-footer</code>；内嵌页在 <code>pages/exam-center</code>）</td></tr>
+      <tr><td>考试中心二级导航、内嵌布局、品牌登录页</td><td><code>~/yn-ext/public/app.js</code>（<code>ADMIN_NAV</code> / <code>STU_NAV</code> / <code>embedAdminShell</code> / <code>embedStuShell</code>）、<code>public/index.html</code></td></tr>
+      <tr><td>考试 / 题库 / 证书 / 培训任务 / 知识库 / 媒体库 / 统计导出 / HLS 转码 / SSO 换票</td><td><code>~/yn-ext/server.js</code>（单文件 + <code>ext_*</code> 表），前端交互在 <code>public/app.js</code></td></tr>
+      <tr><td>同端口 <code>/ext/</code> 反代与免缓存</td><td><code>~/playedu/docker/nginx/conf/nginx.conf</code>、<code>compose.yml</code>（<code>host.docker.internal:host-gateway</code>）</td></tr>
+      <tr><td>上传与本地磁盘存储回落</td><td><code>~/playedu/playedu-api/.../UploadController.java</code>、<code>LocalFileController.java</code>、<code>ResourceServiceImpl.java</code>；文件落 <code>/home/hynn/playedu-data/uploads</code></td></tr>
+      <tr><td>Logo / 品牌色</td><td>源图在 <code>【平台】翼声培训平台HYNNEDU品牌Logo（2026-12-19）</code>，替换三端 <code>logo.png</code> / <code>favicon.ico</code> 及 <code>yn-ext/public/logo.png</code></td></tr>
+    </tbody>
+  </table>
+  <pre><span class="c"># 重启扩展中心（改 yn-ext 后）</span>
+echo 'Hyn#1214' | sudo -S -p '' systemctl restart yn-ext
+
+<span class="c"># 重建 PlayEdu 三端（改 Java / React / nginx 后，约 2 分钟）</span>
+echo 'Hyn#1214' | sudo -S -p '' bash -c 'cd /home/hynn/playedu &amp;&amp; docker compose up -d --build'
+
+<span class="c"># 全量自检 / 验收脚本（本地 Windows）</span>
+python verify_all.py          # 51 项只读自检
+python e2e-test.py            # 考试中心 19 步
+python e2e-m3m4.py            # 任务/知识库/媒体 15 步
+python e2e-m5.py              # 防作弊/HLS 15 步
+
+<span class="c"># 离线克隆（给接手人，不需联网）</span>
+git clone -b hynn-main playedu-hynn-main.bundle playedu
+
+<span class="c"># 官方升级后重放翼声定制</span>
+cd ~/playedu &amp;&amp; git fetch origin main &amp;&amp; git rebase origin/main
+git apply --binary playedu-wingvoice-brand.patch</pre>
+</section>
+
+<section>
+  <div class="sec-h"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h2>交给另一个 AI 同事的启动口令</h2></div>
+  <div class="quote">
+    接手 HYNNEDU 培训平台（10.10.3.7）：先读 <a href="http://10.10.3.7:8890/reports/platform-entry-code-map-20261229.html" target="_blank">入口与代码入口管理总表</a> 与 <a href="http://10.10.3.7:8890/reports/ai-mistakes-review-20261221.html" target="_blank">历史错误复盘</a>；三端入口 9800/9801/9900，考试中心已内置三端，8890 为内部服务与文档托管；代码在 <code>/home/hynn/playedu</code>（<code>hynn-main</code> @ <code>59bc931</code>）与 <code>/home/hynn/yn-ext</code>（@ <code>25e152e</code>），bundle / patch / 最新 db dump 在项目册 <code>【平台】翼声培训平台交接包（2026-12-18）</code>；SSH 与后台账号见总表。
+  </div>
+  <div class="note"><b>交付前必查（本项目曾反复踩的坑）：</b>
+    <ul>
+      <li>改完前端必须给 <code>app.js</code> / <code>index.html</code> 加版本参数或确认 <code>no-cache</code> 生效，并提醒强刷 Ctrl+F5。</li>
+      <li>链接一律先验 <code>HTTP 200</code> 和 <code>content-type</code>；报告托管在 <code>~/yn-ext/public/reports/</code>（<code>~/yisheng/dist/reports/</code> 会因前端构建被清空）；禁止给 <code>127.0.0.1</code> 会话临时链接。</li>
+      <li>代码改动后同步刷新 <code>playedu-hynn-main.bundle</code>、<code>playedu-wingvoice-brand.patch</code> 与 db dump，并同步下载到本地交接包，避免服务器与本地版本不一致。</li>
+      <li>测试只用演示工号（如 <code>1003044</code>），E2E 会造数据，跑完按脚本清理。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>HYNNEDU 培训平台 · 恒翼能综合管理部 · 基于 PlayEdu v2.3（Apache-2.0）二次开发 · 留存于项目册【平台】HYNNEDU培训平台入口与代码管理（2026-12-29）</footer>
+</div>
+</body>
+</html>
