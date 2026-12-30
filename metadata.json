@@ -1,0 +1,6 @@
+{
+  "name": "HYNNEDU 培训与管理双端平台",
+  "description": "恒翼能（翼声）企业级双端培训体系，集学员培训入口（PC 与 H5 适配：在线课程、考试中心、培训任务、知识库、我的证书）与后台管理平台（部门学员、课程、题库、组卷、阅卷、证书验真、统计报表）于一体。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

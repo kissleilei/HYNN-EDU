@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII profile for signed-in learners and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "employeeId": { "type": "string", "maxLength": 32 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "departmentName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["learner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "employeeId", "departmentId", "departmentName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted server-referenced marker doc indicating admin role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Organization department record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "leadName": { "type": "string", "maxLength": 60 },
+        "memberCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "code", "leadName", "memberCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "LearnerRecord": {
+      "title": "LearnerRecord",
+      "description": "Enterprise employee directory record managed by admins (no PII email/phone).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "departmentName": { "type": "string", "maxLength": 80 },
+        "position": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "employeeId", "name", "departmentId", "departmentName", "position", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Online training course with ordered lesson metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "instructor": { "type": "string", "maxLength": 60 },
+        "durationMinutes": { "type": "number" },
+        "coverUrl": { "type": "string", "maxLength": 300 },
+        "lessons": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["published", "draft"] },
+        "isMandatory": { "type": "boolean" },
+        "sourcePlatform": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "summary", "instructor", "durationMinutes", "coverUrl", "lessons", "visibility", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Learner progress record for a course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 64 },
+        "courseTitle": { "type": "string", "maxLength": 120 },
+        "completedLessonIds": { "type": "array" },
+        "totalLessons": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "lastLessonTitle": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "courseId", "courseTitle", "completedLessonIds", "totalLessons", "progressPercent", "lastLessonTitle", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Question bank item managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stem": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "type": { "type": "string", "enum": ["single", "multi", "judge", "essay"] },
+        "category": { "type": "string", "maxLength": 40 },
+        "options": { "type": "array" },
+        "answer": { "type": "string", "maxLength": 300 },
+        "points": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "stem", "type", "category", "options", "answer", "points", "difficulty", "status", "createdAt", "updatedAt"]
+    },
+    "ExamTask": {
+      "title": "ExamTask",
+      "description": "Exam paper and assigned task configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "durationMinutes": { "type": "number" },
+        "passScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "questionIds": { "type": "array" },
+        "targetDeptName": { "type": "string", "maxLength": 80 },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "issueCertificate": { "type": "boolean" },
+        "certTitle": { "type": "string", "maxLength": 120 },
+        "visibility": { "type": "string", "enum": ["published", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "durationMinutes", "passScore", "totalScore", "questionIds", "targetDeptName", "deadline", "issueCertificate", "certTitle", "visibility", "createdAt", "updatedAt"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Learner exam attempt, answers, grading scores, and status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 64 },
+        "examTitle": { "type": "string", "maxLength": 120 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 80 },
+        "employeeId": { "type": "string", "maxLength": 32 },
+        "departmentName": { "type": "string", "maxLength": 80 },
+        "answers": { "type": "object" },
+        "objectiveScore": { "type": "number" },
+        "subjectiveScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "passScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_grade", "passed", "failed"] },
+        "feedback": { "type": "string", "maxLength": 400 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "examTitle", "userId", "userName", "employeeId", "departmentName", "answers", "objectiveScore", "subjectiveScore", "totalScore", "passScore", "status", "feedback", "submittedAt", "updatedAt"]
+    },
+    "TrainingTask": {
+      "title": "TrainingTask",
+      "description": "Assigned training task linking courses and exams.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "targetDeptName": { "type": "string", "maxLength": 80 },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "linkedCourseId": { "type": "string", "maxLength": 64 },
+        "linkedExamId": { "type": "string", "maxLength": 64 },
+        "mandatory": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["published", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "targetDeptName", "deadline", "linkedCourseId", "linkedExamId", "mandatory", "visibility", "createdAt", "updatedAt"]
+    },
+    "KnowledgeItem": {
+      "title": "KnowledgeItem",
+      "description": "Knowledge base item (learning material, SOP doc, or video).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["material", "kb", "video"] },
+        "category": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 3000 },
+        "coverUrl": { "type": "string", "maxLength": 300 },
+        "durationLabel": { "type": "string", "maxLength": 32 },
+        "visibility": { "type": "string", "enum": ["published", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "type", "category", "summary", "content", "coverUrl", "durationLabel", "visibility", "createdAt", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Private certificate record owned by a learner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 6, "maxLength": 24, "pattern": "^[A-Z0-9]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 80 },
+        "employeeId": { "type": "string", "maxLength": 32 },
+        "departmentName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "examId": { "type": "string", "maxLength": 64 },
+        "score": { "type": "number" },
+        "status": { "type": "string", "enum": ["valid", "revoked"] },
+        "issuedDate": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "userId", "userName", "employeeId", "departmentName", "title", "examId", "score", "status", "issuedDate", "createdAt", "updatedAt"]
+    },
+    "CertVerification": {
+      "title": "CertVerification",
+      "description": "Public non-PII certificate verification record keyed by uppercase code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 6, "maxLength": 24, "pattern": "^[A-Z0-9]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "holderMasked": { "type": "string", "maxLength": 40 },
+        "departmentName": { "type": "string", "maxLength": 80 },
+        "issuedDate": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["valid", "revoked"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "holderMasked", "departmentName", "issuedDate", "status", "updatedAt"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Platform configuration and seed sentinel.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "maxLength": 80 },
+        "orgName": { "type": "string", "maxLength": 80 },
+        "antiCheatEnabled": { "type": "boolean" },
+        "autoCertOnPass": { "type": "boolean" },
+        "defaultPassScore": { "type": "number" },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "orgName", "antiCheatEnabled", "autoCertOnPass", "defaultPassScore", "seeded", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles (owner/admin only)." },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Admin role markers." },
+    "/departments/{deptId}": { "schema": { "$ref": "#/entities/Department" }, "description": "Organization departments." },
+    "/learners/{learnerId}": { "schema": { "$ref": "#/entities/LearnerRecord" }, "description": "Employee directory records." },
+    "/courses/{courseId}": { "schema": { "$ref": "#/entities/Course" }, "description": "Online training courses." },
+    "/enrollments/{enrollmentId}": { "schema": { "$ref": "#/entities/Enrollment" }, "description": "Learner course progress." },
+    "/questions/{questionId}": { "schema": { "$ref": "#/entities/Question" }, "description": "Exam question bank." },
+    "/exams/{examId}": { "schema": { "$ref": "#/entities/ExamTask" }, "description": "Exam tasks and papers." },
+    "/submissions/{submissionId}": { "schema": { "$ref": "#/entities/ExamSubmission" }, "description": "Learner exam attempts and grading." },
+    "/trainingTasks/{taskId}": { "schema": { "$ref": "#/entities/TrainingTask" }, "description": "Assigned training tasks." },
+    "/knowledgeItems/{itemId}": { "schema": { "$ref": "#/entities/KnowledgeItem" }, "description": "Knowledge base items and videos." },
+    "/certificates/{certId}": { "schema": { "$ref": "#/entities/Certificate" }, "description": "Issued certificates." },
+    "/certVerifications/{code}": { "schema": { "$ref": "#/entities/CertVerification" }, "description": "Public certificate verification lookup." },
+    "/meta/{docId}": { "schema": { "$ref": "#/entities/SystemConfig" }, "description": "Platform config and seed sentinel." }
+  }
+}
