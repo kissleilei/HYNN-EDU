@@ -18,6 +18,7 @@ import {
   Send,
   Settings,
   Target,
+  TrendingUp,
   UserPlus,
   Users,
   X,
@@ -37,7 +38,11 @@ import {
 import { useApp } from '../../context/AppContext';
 import { escapeCsvCell } from '../../lib/security';
 import { BrandMark } from '../BrandMark';
-import { CoursesManagerPanel, DepartmentsLearnersPanel } from './OrgCoursesManager';
+import {
+  PeopleAdminPanel,
+  ProgressAdminPanel,
+} from './DepartmentsLearnersAdmin';
+import { CoursesManagerPanel } from './OrgCoursesManager';
 import { ExamsManagerPanel, GradingPanel, TasksKbCertsPanel } from './ExamOpsManager';
 import { CompetencyAdminPanel, LearningPathsAdminPanel } from './GrowthPathsAdmin';
 import { DingTalkPushAdminPanel } from './DingTalkPushAdmin';
@@ -45,7 +50,8 @@ import { SupervisionAdminPanel } from './SupervisionAdmin';
 
 type AdminSection =
   | 'overview'
-  | 'org'
+  | 'people'
+  | 'progress'
   | 'courses'
   | 'paths'
   | 'competency'
@@ -79,6 +85,8 @@ export function AdminConsole() {
   } = useApp();
 
   const [section, setSection] = useState<AdminSection>('overview');
+  const [peopleTab, setPeopleTab] = useState<'learners' | 'depts'>('learners');
+  const [sharedDeptFilter, setSharedDeptFilter] = useState<string>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Settings form state
@@ -173,7 +181,8 @@ export function AdminConsole() {
       title: '基础管理',
       items: [
         { id: 'overview', label: '首页概览', icon: LayoutDashboard },
-        { id: 'org', label: '部门与学员', icon: Users },
+        { id: 'people', label: '人员管理', icon: Users },
+        { id: 'progress', label: '学习进度', icon: TrendingUp },
         { id: 'courses', label: '线上课程', icon: BookOpen },
       ],
     },
@@ -464,7 +473,11 @@ export function AdminConsole() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <button
                       type="button"
-                      onClick={() => setSection('org')}
+                      onClick={() => {
+                        setSharedDeptFilter('all');
+                        setPeopleTab('learners');
+                        setSection('people');
+                      }}
                       className="flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-xl hover:bg-slate-50 transition-colors"
                     >
                       <span className="w-10 h-10 rounded-xl bg-amber-500 text-white grid place-items-center">
@@ -494,7 +507,10 @@ export function AdminConsole() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setSection('org')}
+                      onClick={() => {
+                        setPeopleTab('depts');
+                        setSection('people');
+                      }}
                       className="flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-xl hover:bg-slate-50 transition-colors"
                     >
                       <span className="w-10 h-10 rounded-xl bg-emerald-500 text-white grid place-items-center">
@@ -699,7 +715,24 @@ export function AdminConsole() {
             </div>
           )}
 
-          {section === 'org' && <DepartmentsLearnersPanel />}
+          {section === 'people' && (
+            <PeopleAdminPanel
+              activeTab={peopleTab}
+              onTabChange={setPeopleTab}
+              deptFilter={sharedDeptFilter}
+              onDeptFilterChange={setSharedDeptFilter}
+              onJumpToProgress={(deptId) => {
+                setSharedDeptFilter(deptId);
+                setSection('progress');
+              }}
+            />
+          )}
+          {section === 'progress' && (
+            <ProgressAdminPanel
+              deptFilter={sharedDeptFilter}
+              onDeptFilterChange={setSharedDeptFilter}
+            />
+          )}
           {section === 'courses' && <CoursesManagerPanel />}
           {section === 'paths' && <LearningPathsAdminPanel />}
           {section === 'competency' && <CompetencyAdminPanel />}

@@ -88,11 +88,15 @@ interface AppContextValue {
 
   addDepartment: (dept: Omit<Department, 'id' | 'visibility'>) => void;
   updateDepartment: (id: string, patch: Partial<Omit<Department, 'id'>>) => void;
+  toggleDepartmentVisibility: (id: string) => void;
   deleteDepartment: (id: string) => void;
 
-  addLearner: (lrn: Omit<LearnerRecord, 'id' | 'status'>) => void;
-  updateLearner: (id: string, patch: Partial<Omit<LearnerRecord, 'id'>>) => void;
+  addLearner: (lrn: Omit<LearnerRecord, 'id' | 'status'>) => boolean;
+  updateLearner: (id: string, patch: Partial<Omit<LearnerRecord, 'id'>>) => boolean;
   toggleLearnerStatus: (id: string) => void;
+  batchSetLearnerStatus: (ids: string[], status: 'active' | 'inactive') => void;
+  batchUpdateLearnerDepartment: (ids: string[], deptId: string) => void;
+  importLearnersBatch: (rows: Omit<LearnerRecord, 'id' | 'status'>[]) => { added: number; skipped: number };
   deleteLearner: (id: string) => void;
 
   addCourse: (course: Omit<Course, 'id' | 'visibility'> & { visibility?: 'published' | 'draft' }) => void;
@@ -544,19 +548,55 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [commit, notify],
   );
 
-  const deleteDepartment = useCallback(
+  const toggleDepartmentVisibility = useCallback(
     (id: string) => {
+      const target = workspace.departments.find((d) => d.id === id);
+      if (!target) return;
+      const nextState: 'published' | 'archived' =
+        target.visibility === 'published' ? 'archived' : 'published';
       commit((prev) => ({
         ...prev,
-        departments: prev.departments.filter((d) => d.id !== id),
+        departments: prev.departments.map((d) =>
+          d.id === id ? { ...d, visibility: nextState } : d,
+        ),
       }));
-      notify('已删除部门', 'info');
+      notify(nextState === 'archived' ? '已归档部门' : '已恢复启用部门', 'success');
+    },
+    [commit, notify, workspace.departments],
+  );
+
+  const deleteDepartment = useCallback(
+    (id: string) => {
+      let reassigned = 0;
+      commit((prev) => {
+        const nextLearners = prev.learners.map((l) => {
+          if (l.departmentId !== id) return l;
+          reassigned += 1;
+          return { ...l, departmentId: '', departmentName: '未分配部门' };
+        });
+        return {
+          ...prev,
+          departments: prev.departments.filter((d) => d.id !== id),
+          learners: nextLearners,
+        };
+      });
+      notify(
+        reassigned > 0
+          ? `已删除部门，原属 ${reassigned} 名学员已移至“未分配部门”`
+          : '已删除部门',
+        'info',
+      );
     },
     [commit, notify],
   );
 
   const addLearner = useCallback(
     (lrn: Omit<LearnerRecord, 'id' | 'status'>) => {
+      const normalizedEmpId = lrn.employeeId.trim().toLowerCase();
+      if (workspace.learners.some((l) => l.employeeId.trim().toLowerCase() === normalizedEmpId)) {
+        notify(`工号 ${lrn.employeeId} 已存在，请勿重复添加`, 'error');
+        return false;
+      }
       commit((prev) => ({
         ...prev,
         learners: [
@@ -571,19 +611,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ],
       }));
       notify('已新增学员台账记录', 'success');
+      return true;
     },
-    [commit, notify],
+    [commit, notify, workspace.learners],
   );
 
   const updateLearner = useCallback(
     (id: string, patch: Partial<Omit<LearnerRecord, 'id'>>) => {
+      if (patch.employeeId) {
+        const normalizedEmpId = patch.employeeId.trim().toLowerCase();
+        if (
+          workspace.learners.some(
+            (l) => l.id !== id && l.employeeId.trim().toLowerCase() === normalizedEmpId,
+          )
+        ) {
+          notify(`工号 ${patch.employeeId} 已被其他学员占用`, 'error');
+          return false;
+        }
+      }
       commit((prev) => ({
         ...prev,
         learners: prev.learners.map((l) => (l.id === id ? { ...l, ...patch } : l)),
       }));
       notify('已更新学员档案属性', 'success');
+      return true;
     },
-    [commit, notify],
+    [commit, notify, workspace.learners],
   );
 
   const toggleLearnerStatus = useCallback(
@@ -595,6 +648,76 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ),
       }));
       notify('已更新学员状态', 'success');
+    },
+    [commit, notify],
+  );
+
+  const batchSetLearnerStatus = useCallback(
+    (ids: string[], status: 'active' | 'inactive') => {
+      if (ids.length === 0) return;
+      const idSet = new Set(ids);
+      commit((prev) => ({
+        ...prev,
+        learners: prev.learners.map((l) => (idSet.has(l.id) ? { ...l, status } : l)),
+      }));
+      notify(`已批量${status === 'active' ? '启用' : '停用'} ${ids.length} 名学员`, 'success');
+    },
+    [commit, notify],
+  );
+
+  const batchUpdateLearnerDepartment = useCallback(
+    (ids: string[], deptId: string) => {
+      if (ids.length === 0) return;
+      const idSet = new Set(ids);
+      const dept = workspace.departments.find((d) => d.id === deptId);
+      const targetName = dept ? dept.name : '未分配部门';
+      const targetId = dept ? dept.id : '';
+      commit((prev) => ({
+        ...prev,
+        learners: prev.learners.map((l) =>
+          idSet.has(l.id) ? { ...l, departmentId: targetId, departmentName: targetName } : l,
+        ),
+      }));
+      notify(`已将 ${ids.length} 名学员调整至「${targetName}」`, 'success');
+    },
+    [commit, notify, workspace.departments],
+  );
+
+  const importLearnersBatch = useCallback(
+    (rows: Omit<LearnerRecord, 'id' | 'status'>[]) => {
+      let added = 0;
+      let skipped = 0;
+      commit((prev) => {
+        const existingCodes = new Set(prev.learners.map((l) => l.employeeId.trim().toLowerCase()));
+        const created: LearnerRecord[] = [];
+        for (const r of rows) {
+          const code = r.employeeId.trim().toLowerCase();
+          if (!code || !r.name.trim() || existingCodes.has(code)) {
+            skipped += 1;
+            continue;
+          }
+          existingCodes.add(code);
+          created.push({
+            ...r,
+            id: makeId('lrn'),
+            credits: r.credits ?? 0,
+            studyMinutes: r.studyMinutes ?? 0,
+            status: 'active',
+          });
+          added += 1;
+        }
+        return {
+          ...prev,
+          learners: [...created, ...prev.learners],
+        };
+      });
+      notify(
+        skipped > 0
+          ? `导入完成：新增 ${added} 名学员，跳过 ${skipped} 条重复或无效记录`
+          : `成功导入 ${added} 名学员`,
+        added > 0 ? 'success' : 'info',
+      );
+      return { added, skipped };
     },
     [commit, notify],
   );
@@ -1318,11 +1441,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
         addDepartment,
         updateDepartment,
+        toggleDepartmentVisibility,
         deleteDepartment,
 
         addLearner,
         updateLearner,
         toggleLearnerStatus,
+        batchSetLearnerStatus,
+        batchUpdateLearnerDepartment,
+        importLearnersBatch,
         deleteLearner,
 
         addCourse,
