@@ -1,9 +1,9 @@
 export const GENERATED_IMAGES = {
-  heroCampus: '/src/assets/images/hero_campus_training_1798529218341.jpg',
-  safetyCourse: '/src/assets/images/course_safety_production_1798529219538.jpg',
-  additiveCourse: '/src/assets/images/course_additive_tech_1798529219146.jpg',
-  leadershipCourse: '/src/assets/images/course_leadership_sop_1798529220789.jpg',
-  kbVideoCover: '/src/assets/images/kb_video_cover_1798529219663.jpg',
+  heroCampus: `${import.meta.env.BASE_URL}src/assets/images/hero_campus_training_1798529218341.jpg`,
+  safetyCourse: `${import.meta.env.BASE_URL}src/assets/images/course_safety_production_1798529219538.jpg`,
+  additiveCourse: `${import.meta.env.BASE_URL}src/assets/images/course_additive_tech_1798529219146.jpg`,
+  leadershipCourse: `${import.meta.env.BASE_URL}src/assets/images/course_leadership_sop_1798529220789.jpg`,
+  kbVideoCover: `${import.meta.env.BASE_URL}src/assets/images/kb_video_cover_1798529219663.jpg`,
 } as const;
 
 export const BOOTSTRAP_ADMIN_EMAIL = '1341646817@qq.com';
@@ -11,7 +11,7 @@ export const BOOTSTRAP_ADMIN_EMAIL = '1341646817@qq.com';
 export type UserRole = 'learner' | 'admin';
 export type PlatformView = 'portal' | 'student' | 'admin';
 
-export const SAMPLE_VIDEO_URL = '/assets/sample-training.mp4';
+export const SAMPLE_VIDEO_URL = `${import.meta.env.BASE_URL}assets/sample-training.mp4`;
 
 export interface UserProfile {
   uid: string;

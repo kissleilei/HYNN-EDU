@@ -8,7 +8,7 @@ export function BrandMark({ size = 'md', showText = true }: BrandMarkProps) {
     const iconSize = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9';
     return (
       <img
-        src="/assets/hynnedu-icon.png"
+        src={import.meta.env.BASE_URL + 'assets/hynnedu-icon.png'}
         alt="HYNNEDU"
         className={`${iconSize} object-contain shrink-0 select-none`}
       />
@@ -19,7 +19,7 @@ export function BrandMark({ size = 'md', showText = true }: BrandMarkProps) {
   return (
     <span className="inline-flex items-center shrink-0 select-none">
       <img
-        src="/assets/hynnedu-logo.png"
+        src={import.meta.env.BASE_URL + 'assets/hynnedu-logo.png'}
         alt="HYNNEDU"
         className={`${logoHeight} w-auto object-contain shrink-0`}
       />
